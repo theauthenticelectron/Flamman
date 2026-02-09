@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marca de Mezcal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #DAA520; /* Color miel */
+            margin: 0;
+            padding: 0;
+            position: relative;
+            height: 100vh;
+            font-family: 'Playfair Display', serif;
+            color: white;
+        }
+        .logo-container {
+            text-align: center;
+            position: absolute;
+            top: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: fadeIn 2s ease-in forwards;
+        }
+        .logo {
+            max-width: 300px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+        .form-container {
+            text-align: center;
+            position: absolute;
+            top: 70%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            animation: fadeIn 2s ease-in forwards;
+        }
+        .form-container label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 25px;
+        }
+        .form-container input {
+            border: none;
+            background: transparent;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 41px;
+            outline: none;
+            margin-bottom: 10px;
+        }
+        .form-container button {
+            padding: 15px 30px;
+            font-size: 36px;
+            background-color: #8B4513; /* Color marrón para el botón */
+            color: white;
+            font-family: 'Playfair Display', serif;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+        .form-container button:hover {
+            background-color: #A0522D;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <img src="logo.png" alt="Logo de la marca de mezcal" class="logo">
+    </div>
+    <div class="form-container">
+        <form id="age-form">
+            <label for="birthdate">Ingresa tu fecha de nacimiento:</label>
+            <input type="date" id="birthdate" name="birthdate" required>
+        </form>
+        <p id="message"></p>
+        <button id="enter-btn">Entrar</button>
+    </div>
+    <script>
+        // Cargar fecha guardada al iniciar
+        const savedDate = localStorage.getItem('birthdate');
+        if (savedDate) {
+            document.getElementById('birthdate').value = savedDate;
+        }
+        document.getElementById('enter-btn').addEventListener('click', function() {
+            const birthdateValue = document.getElementById('birthdate').value;
+            localStorage.setItem('birthdate', birthdateValue);
+            const birthdate = new Date(birthdateValue);
+            const today = new Date();
+            let age = today.getFullYear() - birthdate.getFullYear();
+            const monthDiff = today.getMonth() - birthdate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthdate.getDate())) {
+                age--;
+            }
+            const message = document.getElementById('message');
+            if (age >= 18) {
+                window.location.href = 'pagina_principal.html';
+            } else {
+                message.textContent = 'Debes ser mayor de 18 años para continuar.';
+                message.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+</html>
